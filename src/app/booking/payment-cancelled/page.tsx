@@ -1,15 +1,15 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function PaymentCancelledPage() {
+function PaymentCancelledContent() {
   const searchParams = useSearchParams();
   const bookingId = searchParams.get("bookingId");
 
   return (
     <main className="min-h-screen bg-[#071827] flex items-center justify-center px-6 text-white">
       <div className="max-w-lg w-full text-center bg-[#102638] border border-white/10 rounded-2xl p-10">
-
         <div className="text-6xl mb-6">⚠️</div>
 
         <p className="text-[#d6b56d] tracking-widest text-sm mb-3">
@@ -44,8 +44,21 @@ export default function PaymentCancelledPage() {
         >
           Return Home
         </a>
-
       </div>
     </main>
+  );
+}
+
+export default function PaymentCancelledPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#071827] flex items-center justify-center text-white">
+          Loading...
+        </main>
+      }
+    >
+      <PaymentCancelledContent />
+    </Suspense>
   );
 }
