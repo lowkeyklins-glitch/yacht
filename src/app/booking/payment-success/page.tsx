@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function PaymentSuccessPage() {
+function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const bookingId = searchParams.get("bookingId");
   const orderId = searchParams.get("token");
@@ -37,7 +37,9 @@ export default function PaymentSuccessPage() {
           throw new Error(result.error || "Payment verification failed.");
         }
 
-        setMessage("Your payment has been confirmed. Your booking is successful!");
+        setMessage(
+          "Your payment has been confirmed. Your booking is successful!"
+        );
       } catch (error) {
         setMessage(
           error instanceof Error
@@ -60,7 +62,11 @@ export default function PaymentSuccessPage() {
         </div>
 
         <h1 className="text-3xl font-bold text-white mb-4">
-          {loading ? "Verifying Payment" : message.includes("confirmed") ? "Booking Confirmed" : "Payment Verification"}
+          {loading
+            ? "Verifying Payment"
+            : message.includes("confirmed")
+              ? "Booking Confirmed"
+              : "Payment Verification"}
         </h1>
 
         <p className="text-gray-300 mb-8">{message}</p>
@@ -75,5 +81,19 @@ export default function PaymentSuccessPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function PaymentSuccessPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#07111f] flex items-center justify-center text-white">
+          Loading payment details...
+        </main>
+      }
+    >
+      <PaymentSuccessContent />
+    </Suspense>
   );
 }
