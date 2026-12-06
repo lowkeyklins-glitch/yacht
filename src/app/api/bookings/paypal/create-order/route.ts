@@ -23,9 +23,17 @@ async function getPayPalAccessToken() {
   const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
   const baseUrl = process.env.PAYPAL_BASE_URL?.replace(/\/+$/, "");
 
-  if (!clientId || !clientSecret || !baseUrl) {
-    throw new Error("Missing PayPal environment variables.");
-  }
+ const missingVariables = [];
+
+if (!clientId) missingVariables.push("PAYPAL_CLIENT_ID");
+if (!clientSecret) missingVariables.push("PAYPAL_CLIENT_SECRET");
+if (!baseUrl) missingVariables.push("PAYPAL_BASE_URL");
+
+if (missingVariables.length > 0) {
+  throw new Error(
+    `Missing PayPal variables: ${missingVariables.join(", ")}`
+  );
+}
 if (baseUrl !== "https://api-m.paypal.com") {
   throw new Error("Only PayPal Live API is allowed.");
 }
