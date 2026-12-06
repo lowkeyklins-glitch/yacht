@@ -311,7 +311,7 @@ export default function BookingPage() {
               {selectedPackage.name} · {selectedPackage.duration}
             </p>
 
-            <div className="grid lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-5 gap-8">
 
               <form
                 onSubmit={handleBooking}
