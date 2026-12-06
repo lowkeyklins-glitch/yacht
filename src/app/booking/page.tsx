@@ -46,6 +46,7 @@ const packages = {
 };
 
 type Category = keyof typeof packages;
+
 async function readApiResponse(response: Response) {
   const text = await response.text();
 
@@ -62,6 +63,7 @@ async function readApiResponse(response: Response) {
     );
   }
 }
+
 export default function BookingPage() {
   const [loading, setLoading] = useState(false);
   const [bookingMessage, setBookingMessage] = useState("");
@@ -178,31 +180,31 @@ export default function BookingPage() {
   return (
     <main className="min-h-screen bg-[#071827] text-white">
 
-      <nav className="px-6 md:px-16 py-6 border-b border-white/10">
+      <nav className="px-5 md:px-16 py-5 border-b border-white/10">
         <h1 className="text-2xl font-bold tracking-[.2em] text-[#d6b56d]">
           YACHT BAY
         </h1>
       </nav>
 
-      <section className="max-w-7xl mx-auto px-5 md:px-10 py-14">
+      <section className="max-w-7xl mx-auto px-4 md:px-10 py-8 md:py-14">
 
         {!category && (
           <>
-            <div className="text-center mb-12">
-              <p className="text-[#d6b56d] tracking-[.3em] text-sm">
+            <div className="text-center mb-8 md:mb-12">
+              <p className="text-[#d6b56d] tracking-[.3em] text-xs md:text-sm">
                 MIAMI LUXURY EXPERIENCES
               </p>
 
-              <h2 className="text-4xl md:text-5xl font-bold mt-4">
+              <h2 className="text-3xl md:text-5xl font-bold mt-4">
                 Choose Your Experience
               </h2>
 
-              <p className="text-gray-400 mt-4">
+              <p className="text-gray-400 mt-3 text-sm">
                 Select a category to explore our exclusive rentals and adventures.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-3 md:gap-6">
               {categories.map((item) => (
                 <button
                   key={item.name}
@@ -213,7 +215,7 @@ export default function BookingPage() {
                   }}
                   className="group text-left bg-[#102638] border border-white/10 hover:border-[#d6b56d] transition overflow-hidden"
                 >
-                  <div className="h-64 bg-[#173348] flex items-center justify-center">
+                  <div className="h-36 sm:h-48 md:h-64 bg-[#173348]">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -224,16 +226,16 @@ export default function BookingPage() {
                     />
                   </div>
 
-                  <div className="p-6">
-                    <h3 className="text-2xl font-bold group-hover:text-[#d6b56d]">
+                  <div className="p-3 md:p-6">
+                    <h3 className="text-base md:text-2xl font-bold group-hover:text-[#d6b56d]">
                       {item.name}
                     </h3>
 
-                    <p className="text-gray-400 text-sm mt-3">
+                    <p className="text-gray-400 text-xs md:text-sm mt-2">
                       {item.description}
                     </p>
 
-                    <p className="text-[#d6b56d] mt-6 text-sm font-bold">
+                    <p className="text-[#d6b56d] mt-3 md:mt-6 text-xs md:text-sm font-bold">
                       EXPLORE OPTIONS →
                     </p>
                   </div>
@@ -245,17 +247,20 @@ export default function BookingPage() {
 
         {category && !selectedPackage && (
           <>
-            <button onClick={goBack} className="text-[#d6b56d] mb-8">
+            <button onClick={goBack} className="text-[#d6b56d] mb-5">
               ← Back to experiences
             </button>
 
-            <h2 className="text-4xl font-bold mb-3">{category}</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-2">
+              {category}
+            </h2>
 
-            <p className="text-gray-400 mb-10">
+            <p className="text-gray-400 mb-6 md:mb-8 text-sm">
               Choose your preferred package.
             </p>
 
-            <div className="grid grid-cols-2 gap-6">
+            {/* COMPACT PACKAGE CARDS */}
+            <div className="grid grid-cols-2 gap-3 md:gap-5">
               {packages[category].map((item) => (
                 <button
                   key={item.id}
@@ -265,7 +270,8 @@ export default function BookingPage() {
                   }}
                   className="text-left bg-[#102638] border border-white/10 hover:border-[#d6b56d] transition overflow-hidden"
                 >
-                  <div className="h-52 bg-[#173348]">
+                  {/* SMALLER PACKAGE IMAGE */}
+                  <div className="h-36 sm:h-40 md:h-52 bg-[#173348]">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -276,18 +282,21 @@ export default function BookingPage() {
                     />
                   </div>
 
-                  <div className="p-6">
-                    <h3 className="font-bold text-xl">{item.name}</h3>
+                  {/* COMPACT CARD CONTENT */}
+                  <div className="p-3 md:p-5">
+                    <h3 className="font-bold text-base md:text-xl leading-snug">
+                      {item.name}
+                    </h3>
 
-                    <p className="text-gray-400 text-sm mt-3">
+                    <p className="text-gray-400 text-xs md:text-sm mt-2">
                       {item.duration}
                     </p>
 
-                    <p className="text-[#d6b56d] text-2xl font-bold mt-5">
+                    <p className="text-[#d6b56d] text-xl md:text-2xl font-bold mt-3 md:mt-4">
                       ${item.price.toLocaleString("en-US")}
                     </p>
 
-                    <p className="text-[#d6b56d] text-sm mt-5">
+                    <p className="text-[#d6b56d] text-xs md:text-sm mt-3 md:mt-4 font-semibold">
                       SELECT PACKAGE →
                     </p>
                   </div>
@@ -299,11 +308,11 @@ export default function BookingPage() {
 
         {category && selectedPackage && (
           <>
-            <button onClick={goBack} className="text-[#d6b56d] mb-8">
+            <button onClick={goBack} className="text-[#d6b56d] mb-6">
               ← Back to packages
             </button>
 
-            <h2 className="text-4xl font-bold mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold mb-2">
               Complete Your Booking
             </h2>
 
@@ -311,11 +320,11 @@ export default function BookingPage() {
               {selectedPackage.name} · {selectedPackage.duration}
             </p>
 
-            <div className="grid grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8">
 
               <form
                 onSubmit={handleBooking}
-                className="lg:col-span-3 bg-[#102638] p-6 md:p-9 border border-white/10 space-y-5"
+                className="lg:col-span-3 bg-[#102638] p-5 md:p-9 border border-white/10 space-y-5"
               >
                 <h3 className="text-2xl font-bold">Your Details</h3>
 
@@ -326,7 +335,7 @@ export default function BookingPage() {
                     required
                     type="text"
                     placeholder="Your full name"
-                    className="w-full mt-2 p-4 bg-[#071827] border border-white/20 outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-white/20 outline-none"
                   />
                 </div>
 
@@ -337,7 +346,7 @@ export default function BookingPage() {
                     required
                     type="email"
                     placeholder="Your email"
-                    className="w-full mt-2 p-4 bg-[#071827] border border-white/20 outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-white/20 outline-none"
                   />
                 </div>
 
@@ -348,7 +357,7 @@ export default function BookingPage() {
                     required
                     type="tel"
                     placeholder="Your phone number"
-                    className="w-full mt-2 p-4 bg-[#071827] border border-white/20 outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-white/20 outline-none"
                   />
                 </div>
 
@@ -359,7 +368,7 @@ export default function BookingPage() {
                     required
                     type="date"
                     min={new Date().toISOString().split("T")[0]}
-                    className="w-full mt-2 p-4 bg-[#071827] border border-white/20 outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-white/20 outline-none"
                   />
                 </div>
 
@@ -374,7 +383,7 @@ export default function BookingPage() {
                     min="1"
                     max="100"
                     defaultValue="1"
-                    className="w-full mt-2 p-4 bg-[#071827] border border-white/20 outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-white/20 outline-none"
                   />
                 </div>
 
@@ -427,7 +436,7 @@ export default function BookingPage() {
                 </p>
               </form>
 
-              <div className="lg:col-span-2 bg-[#102638] p-7 border border-[#d6b56d]/40 h-fit">
+              <div className="lg:col-span-2 bg-[#102638] p-6 md:p-7 border border-[#d6b56d]/40 h-fit">
 
                 <p className="text-[#d6b56d] text-sm tracking-widest">
                   YOUR SELECTION
@@ -481,7 +490,7 @@ export default function BookingPage() {
 
       </section>
 
-      <footer className="border-t border-white/10 text-center py-8 text-gray-500 text-sm">
+      <footer className="border-t border-white/10 text-center py-6 text-gray-500 text-sm">
         © {new Date().getFullYear()} Yacht Bay. All Rights Reserved.
       </footer>
 
