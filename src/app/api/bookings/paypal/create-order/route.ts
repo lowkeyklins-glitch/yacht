@@ -103,14 +103,13 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+const baseUrl = process.env.PAYPAL_BASE_URL?.replace(/\/+$/, "");
 
-    const baseUrl = process.env.PAYPAL_BASE_URL?.replace(/\/+$/, "");
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
-
-    if (!siteUrl) {
-      throw new Error("Missing NEXT_PUBLIC_SITE_URL.");
-    }
-
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  new URL(request.url).origin
+).replace(/\/+$/, "");
+   
     const accessToken = await getPayPalAccessToken();
 
     const response = await fetch(`${baseUrl}/v2/checkout/orders`, {
