@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 
-const GOLD = "#D6B56D";
-
 const categories = [
   {
     name: "Yacht Rentals",
@@ -141,18 +139,15 @@ export default function BookingPage() {
       }
 
       // STEP 2: Create PayPal order
-      const paypalResponse = await fetch(
-        "/api/bookings/paypal/create-order",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            bookingId: bookingResult.bookingId,
-          }),
-        }
-      );
+      const paypalResponse = await fetch("/api/bookings/paypal/create-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          bookingId: bookingResult.bookingId,
+        }),
+      });
 
       const paypalResult = await readApiResponse(paypalResponse);
 
@@ -183,23 +178,13 @@ export default function BookingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#030912] text-white">
+    <main className="min-h-screen bg-[#061522] text-white">
 
       {/* LUX-AURA HEADER */}
-      <nav className="border-b border-[#D6B56D]/30 bg-[#030912] px-5 py-4 md:px-16">
-        <a href="/" className="flex flex-col items-center w-fit mx-auto">
-          <span className="text-3xl text-[#D6B56D] font-serif leading-none">
-            ♕
-          </span>
-
-          <span className="text-xl md:text-2xl tracking-[.22em] text-[#D6B56D] font-serif">
-            LUX-AURA
-          </span>
-
-          <span className="text-[8px] tracking-[.38em] text-gray-400">
-            EXPERIENCES
-          </span>
-        </a>
+      <nav className="px-5 md:px-16 py-5 border-b border-[#c9a45c]/30 bg-[#071827]">
+        <h1 className="text-xl md:text-2xl font-serif tracking-[.25em] text-[#d6b56d] text-center">
+          LUX-AURA
+        </h1>
       </nav>
 
       <section className="max-w-7xl mx-auto px-4 md:px-10 py-8 md:py-14">
@@ -207,21 +192,21 @@ export default function BookingPage() {
         {/* EXPERIENCE CATEGORIES */}
         {!category && (
           <>
-            <div className="text-center mb-9 md:mb-14">
-              <p className="text-[#D6B56D] tracking-[.35em] text-xs md:text-sm">
-                DISCOVER THE EXTRAORDINARY
+            <div className="text-center mb-8 md:mb-12">
+              <p className="text-[#d6b56d] tracking-[.3em] text-xs md:text-sm">
+                LUXURY EXPERIENCES
               </p>
 
-              <h2 className="font-serif text-3xl md:text-5xl mt-4">
-                Luxury Experiences
+              <h2 className="text-3xl md:text-5xl font-serif text-[#e2c27d] mt-4">
+                Choose Your Experience
               </h2>
 
-              <p className="text-gray-400 mt-4 text-sm md:text-base">
-                Explore our exclusive collection of luxury experiences.
+              <p className="text-gray-400 mt-3 text-sm">
+                Select a category to explore our exclusive rentals and adventures.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 md:gap-7">
+            <div className="grid grid-cols-2 gap-3 md:gap-6">
               {categories.map((item) => (
                 <button
                   key={item.name}
@@ -230,29 +215,29 @@ export default function BookingPage() {
                     setSelected(null);
                     setBookingMessage("");
                   }}
-                  className="group text-left bg-[#0B1728] border border-[#D6B56D]/30 hover:border-[#D6B56D] transition-all duration-300 overflow-hidden"
+                  className="group text-left bg-[#102638] border border-[#c9a45c]/30 hover:border-[#e2c27d] transition overflow-hidden"
                 >
-                  <div className="h-36 sm:h-48 md:h-72 bg-[#102638]">
+                  <div className="h-36 sm:h-48 md:h-64 bg-[#173348]">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      className="w-full h-full object-cover"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
                     />
                   </div>
 
-                  <div className="p-3 md:p-7">
-                    <h3 className="font-serif text-base md:text-2xl text-white group-hover:text-[#D6B56D]">
+                  <div className="p-3 md:p-6">
+                    <h3 className="text-base md:text-2xl font-serif text-[#e2c27d] group-hover:text-white">
                       {item.name}
                     </h3>
 
-                    <p className="text-gray-400 text-xs md:text-sm mt-2 leading-relaxed">
+                    <p className="text-gray-400 text-xs md:text-sm mt-2">
                       {item.description}
                     </p>
 
-                    <p className="text-[#D6B56D] mt-4 md:mt-6 text-xs md:text-sm tracking-wider font-semibold">
+                    <p className="text-[#d6b56d] mt-3 md:mt-6 text-xs md:text-sm font-semibold tracking-wider">
                       EXPLORE OPTIONS →
                     </p>
                   </div>
@@ -267,27 +252,20 @@ export default function BookingPage() {
           <>
             <button
               onClick={goBack}
-              className="text-[#D6B56D] text-sm mb-6 hover:text-white transition"
+              className="text-[#d6b56d] mb-5 hover:text-white transition text-sm"
             >
               ← Back to experiences
             </button>
 
-            <div className="mb-7 md:mb-10">
-              <p className="text-[#D6B56D] text-xs tracking-[.3em] mb-3">
-                LUX-AURA EXPERIENCES
-              </p>
+            <h2 className="text-3xl md:text-4xl font-serif text-[#e2c27d] mb-2">
+              {category}
+            </h2>
 
-              <h2 className="font-serif italic text-3xl md:text-5xl">
-                {category}
-              </h2>
+            <p className="text-gray-400 mb-6 md:mb-8 text-sm italic">
+              Choose your preferred package.
+            </p>
 
-              <p className="text-gray-400 mt-3 text-sm md:text-base">
-                Choose your preferred package.
-              </p>
-            </div>
-
-            {/* LUXURY PACKAGE CARDS */}
-            <div className="grid grid-cols-2 gap-3 md:gap-6">
+            <div className="grid grid-cols-2 gap-3 md:gap-5">
               {packages[category].map((item) => (
                 <button
                   key={item.id}
@@ -295,33 +273,33 @@ export default function BookingPage() {
                     setSelected(item.id);
                     setBookingMessage("");
                   }}
-                  className="group text-left bg-[#0B1728] border border-[#D6B56D]/30 hover:border-[#D6B56D] transition-all duration-300 overflow-hidden"
+                  className="text-left bg-[#102638] border border-[#c9a45c]/30 hover:border-[#e2c27d] transition overflow-hidden"
                 >
-                  <div className="h-36 sm:h-44 md:h-60 bg-[#102638] overflow-hidden">
+                  <div className="h-36 sm:h-40 md:h-52 bg-[#173348]">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                      className="w-full h-full object-cover"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
                     />
                   </div>
 
-                  <div className="p-3 md:p-6">
-                    <h3 className="font-serif italic text-base md:text-2xl leading-snug text-white group-hover:text-[#D6B56D]">
+                  <div className="p-3 md:p-5">
+                    <h3 className="font-serif font-bold text-base md:text-xl leading-snug text-white">
                       {item.name}
                     </h3>
 
-                    <p className="text-gray-400 text-xs md:text-sm mt-2 md:mt-3">
+                    <p className="text-gray-400 text-xs md:text-sm mt-2 italic">
                       {item.duration}
                     </p>
 
-                    <p className="font-serif italic text-xl md:text-3xl text-[#D6B56D] mt-3 md:mt-5">
+                    <p className="text-[#e2c27d] text-xl md:text-2xl font-serif font-bold mt-3 md:mt-4">
                       ${item.price.toLocaleString("en-US")}
                     </p>
 
-                    <p className="text-[#D6B56D] text-xs md:text-sm mt-3 md:mt-5 tracking-wider font-semibold">
+                    <p className="text-[#d6b56d] text-xs md:text-sm mt-3 md:mt-4 font-semibold tracking-wide">
                       SELECT PACKAGE →
                     </p>
                   </div>
@@ -336,20 +314,16 @@ export default function BookingPage() {
           <>
             <button
               onClick={goBack}
-              className="text-[#D6B56D] text-sm mb-6 hover:text-white transition"
+              className="text-[#d6b56d] mb-6 hover:text-white transition text-sm"
             >
               ← Back to packages
             </button>
 
-            <p className="text-[#D6B56D] text-xs tracking-[.3em] mb-3">
-              LUX-AURA EXPERIENCES
-            </p>
-
-            <h2 className="font-serif text-3xl md:text-5xl mb-3">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#e2c27d] mb-2">
               Complete Your Booking
             </h2>
 
-            <p className="text-gray-400 mb-8 text-sm md:text-base">
+            <p className="text-gray-400 mb-8">
               {selectedPackage.name} · {selectedPackage.duration}
             </p>
 
@@ -357,58 +331,58 @@ export default function BookingPage() {
 
               <form
                 onSubmit={handleBooking}
-                className="lg:col-span-3 bg-[#0B1728] p-5 md:p-9 border border-[#D6B56D]/30 space-y-5"
+                className="lg:col-span-3 bg-[#102638] p-5 md:p-9 border border-[#c9a45c]/30 space-y-5"
               >
-                <h3 className="font-serif text-2xl text-[#D6B56D]">
+                <h3 className="text-2xl font-serif text-[#e2c27d]">
                   Your Details
                 </h3>
 
                 <div>
-                  <label className="text-sm text-gray-300">Full Name</label>
+                  <label className="text-sm text-[#d6b56d]">Full Name</label>
                   <input
                     name="customer_name"
                     required
                     type="text"
                     placeholder="Your full name"
-                    className="w-full h-12 mt-2 p-3 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-gray-300">Email Address</label>
+                  <label className="text-sm text-[#d6b56d]">Email Address</label>
                   <input
                     name="customer_email"
                     required
                     type="email"
                     placeholder="Your email"
-                    className="w-full h-12 mt-2 p-3 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-gray-300">Phone Number</label>
+                  <label className="text-sm text-[#d6b56d]">Phone Number</label>
                   <input
                     name="customer_phone"
                     required
                     type="tel"
                     placeholder="Your phone number"
-                    className="w-full h-12 mt-2 p-3 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-gray-300">Booking Date</label>
+                  <label className="text-sm text-[#d6b56d]">Booking Date</label>
                   <input
                     name="booking_date"
                     required
                     type="date"
                     min={new Date().toISOString().split("T")[0]}
-                    className="w-full h-12 mt-2 p-3 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-gray-300">
+                  <label className="text-sm text-[#d6b56d]">
                     Number of Guests / Riders
                   </label>
                   <input
@@ -418,13 +392,13 @@ export default function BookingPage() {
                     min="1"
                     max="100"
                     defaultValue="1"
-                    className="w-full h-12 mt-2 p-3 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full h-12 mt-2 p-3 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 {selected === "miami" && (
                   <div>
-                    <label className="text-sm text-gray-300">
+                    <label className="text-sm text-[#d6b56d]">
                       Choose 2 or 3 activities (1 hour each)
                     </label>
 
@@ -434,24 +408,24 @@ export default function BookingPage() {
                       onChange={(e) => setActivities(e.target.value)}
                       placeholder="Enter your preferred activities"
                       rows={4}
-                      className="w-full mt-2 p-4 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                      className="w-full mt-2 p-4 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="text-sm text-gray-300">Special Requests</label>
+                  <label className="text-sm text-[#d6b56d]">Special Requests</label>
 
                   <textarea
                     name="special_requests"
                     rows={3}
                     placeholder="Optional requests"
-                    className="w-full mt-2 p-4 bg-[#030912] border border-white/20 focus:border-[#D6B56D] outline-none"
+                    className="w-full mt-2 p-4 bg-[#071827] border border-[#c9a45c]/30 focus:border-[#d6b56d] outline-none"
                   />
                 </div>
 
                 {bookingMessage && (
-                  <div className="p-4 border border-[#D6B56D]/50 text-[#D6B56D] break-words text-sm">
+                  <div className="p-4 border border-[#d6b56d]/50 text-[#e2c27d] break-words">
                     {bookingMessage}
                   </div>
                 )}
@@ -459,7 +433,7 @@ export default function BookingPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#D6B56D] text-[#030912] py-4 font-bold tracking-wider hover:bg-white transition disabled:opacity-50"
+                  className="w-full bg-[#d6b56d] text-[#071827] py-4 font-bold tracking-wider hover:bg-[#f0d99d] transition disabled:opacity-50"
                 >
                   {loading
                     ? "PREPARING YOUR PAYMENT..."
@@ -472,45 +446,45 @@ export default function BookingPage() {
               </form>
 
               {/* BOOKING SUMMARY */}
-              <div className="lg:col-span-2 bg-[#0B1728] p-6 md:p-7 border border-[#D6B56D]/50 h-fit">
+              <div className="lg:col-span-2 bg-[#102638] p-6 md:p-7 border border-[#c9a45c]/40 h-fit">
 
-                <p className="text-[#D6B56D] text-xs tracking-[.3em]">
+                <p className="text-[#d6b56d] text-sm tracking-widest">
                   YOUR SELECTION
                 </p>
 
-                <h3 className="font-serif text-2xl mt-4">
+                <h3 className="text-2xl font-serif text-[#e2c27d] mt-4">
                   Booking Summary
                 </h3>
 
-                <div className="border-b border-[#D6B56D]/20 py-6 space-y-4">
+                <div className="border-b border-[#c9a45c]/30 py-6 space-y-4">
                   <p>{category}</p>
 
-                  <p className="font-serif text-lg">
+                  <p className="font-bold text-[#e2c27d]">
                     {selectedPackage.name}
                   </p>
 
-                  <p className="text-gray-400 text-sm">
+                  <p className="text-gray-400">
                     {selectedPackage.duration}
                   </p>
                 </div>
 
                 <div className="py-6 space-y-4">
 
-                  <div className="flex justify-between gap-3">
+                  <div className="flex justify-between">
                     <span className="text-gray-400">Total Price</span>
                     <span>
                       ${selectedPackage.price.toLocaleString("en-US")}
                     </span>
                   </div>
 
-                  <div className="flex justify-between gap-3 text-[#D6B56D] font-bold text-lg">
+                  <div className="flex justify-between text-[#e2c27d] font-bold text-lg">
                     <span>50% Deposit</span>
                     <span>
                       ${(selectedPackage.price / 2).toLocaleString("en-US")}
                     </span>
                   </div>
 
-                  <div className="flex justify-between gap-3 text-gray-400">
+                  <div className="flex justify-between text-gray-400">
                     <span>Remaining Balance</span>
                     <span>
                       ${(selectedPackage.price / 2).toLocaleString("en-US")}
@@ -518,6 +492,7 @@ export default function BookingPage() {
                   </div>
 
                 </div>
+
               </div>
             </div>
           </>
@@ -526,17 +501,12 @@ export default function BookingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#D6B56D]/30 text-center py-8 bg-[#030912]">
-        <p className="font-serif tracking-[.2em] text-[#D6B56D]">
+      <footer className="border-t border-[#c9a45c]/30 text-center py-6 text-gray-500 text-sm">
+        <span className="text-[#d6b56d] tracking-[.2em] font-serif">
           LUX-AURA
-        </p>
-
-        <p className="text-gray-500 text-[10px] tracking-[.3em] mt-2">
-          EXPERIENCES
-        </p>
-
-        <p className="text-gray-500 text-xs mt-4">
-          © {new Date().getFullYear()} LUX-AURA EXPERIENCES. All Rights Reserved.
+        </span>
+        <p className="mt-2">
+          © {new Date().getFullYear()} LUX-AURA. All Rights Reserved.
         </p>
       </footer>
 
